@@ -1,20 +1,17 @@
-<h1 align="center"> Minimal Image Viewer </h1>
+<h1 align="center"> ImageView </h1>
 
 <p align="center">
-  <img src="https://github.com/deminimis/minimalimageviewer/blob/main/src/app.ico?raw=true" alt="Minimal Image Viewer Logo" width="120">
+  <img src="docs/images/icon.png" alt="ImageView Logo" width="128">
 </p>
 
 <h3 align="center">The most 🪶 lightweight image viewer available for Windows</h3>
 
 <p align="center">
-  <a href="https://apps.microsoft.com/detail/9PFRKSW3VHQ5?hl=en-us&gl=US&ocid=pdpshare">
-    <img src="https://img.shields.io/badge/Get%20it%20on-Microsoft%20Store-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Microsoft Store">
+  <a href="https://github.com/takagen99/ImageView/releases">
+    <img src="https://img.shields.io/github/v/release/takagen99/ImageView?style=for-the-badge&label=Latest%20Release" alt="Latest Release">
   </a>
-  <a href="https://github.com/deminimis/minimalimageviewer/releases">
-    <img src="https://img.shields.io/github/v/release/deminimis/minimalimageviewer?style=for-the-badge&label=Latest%20Release" alt="Latest Release">
-  </a>
-  <a href="https://github.com/deminimis/minimalimageviewer">
-    <img src="https://img.shields.io/github/license/deminimis/minimalimageviewer?style=for-the-badge" alt="License">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/takagen99/ImageView?style=for-the-badge" alt="License">
   </a>
 </p>
 
@@ -33,17 +30,9 @@
 
 # Download
 
-### Recommended: Install the latest signed version from the Microsoft Store:
+💾 [**Download Portable (.exe)**](https://github.com/takagen99/ImageView/releases) from GitHub Releases. No installer needed.
 
-<a href="https://apps.microsoft.com/detail/9PFRKSW3VHQ5?hl=en-us&gl=US&ocid=pdpshare" target="_blank"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200" style="margin-top: 10px;"></a>
-
-### Alternative: GitHub Releases
-
-💾 [**Download Portable (.exe)**](https://github.com/deminimis/minimalimageviewer/releases)
-
-
-
-For the ultra-minimal legacy build, try the [stripped 21 KB executable](https://github.com/deminimis/minimalimageviewer/releases/tag/v1.6).
+> ImageView is a fork of [deminimis/minimalimageviewer](https://github.com/deminimis/minimalimageviewer) (GPL-3.0). It adds wheel-based image navigation, per-format file icons and a new app icon.
 
 ---
 
@@ -63,9 +52,9 @@ For the ultra-minimal legacy build, try the [stripped 21 KB executable](https://
 
 ## 📊 Comparison
 
-| Feature | **Minimal Image Viewer** | **Windows Photos** | **IrfanView / XnView** |
+| Feature | **ImageView** | **Windows Photos** | **IrfanView / XnView** |
 |--------|-------------------------|-------------------|------------------------|
-| Executable Size | **~500 KB** | ~50 MB+ | ~3–5 MB+ |
+| Executable Size | **~1 MB** | ~50 MB+ | ~3–5 MB+ |
 | Telemetry / Network | **None** | Yes | Optional |
 | Portable | **Yes (.ini)** | No | Partial |
 | Deep Zoom | **Yes (GPU streaming)** | Limited | No |
@@ -109,6 +98,7 @@ Supports a wide range of formats using WIC + custom decoders:
 
 ### 🔍 Viewing & Navigation
 
+- **Mouse wheel browses images**: scroll up → next image, scroll down → previous image
 - Smooth zoom (`Ctrl + Mouse Wheel`, `Ctrl +/-`)
 - Cursor-centered zooming
 - Click + drag to pan
@@ -116,7 +106,22 @@ Supports a wide range of formats using WIC + custom decoders:
 - Actual Size (`Ctrl+*` / middle mouse button)
 - Custom zoom dialog (`Ctrl+Shift+Z`)
 - Instant next / previous image navigation
-    - Use arrow keys, customizable keys, mouse cursor on sides of screen, mouse buttons, or right click + scroll 
+    - Use arrow keys, customizable keys, mouse cursor on sides of screen, mouse buttons, mouse wheel, or right click + scroll 
+
+---
+
+### 🗂️ File Associations & Icons
+
+Each image format gets its own colour-coded file icon in Explorer:
+
+<p align="center">
+  <img src="docs/images/filetype-icons.png" alt="ImageView file type icons" width="100%">
+</p>
+
+- Register from **Preferences → register file associations**
+- ImageView then appears in Windows **Settings → Apps → Default apps** and in **Open with**
+- Each format is registered with its own type (`ImageView.JPEG`, `ImageView.PNG`, …), icon and friendly name
+- The icons show once ImageView is set as the default app for that type (Windows requires you to pick defaults yourself)
 
 ---
 
@@ -317,9 +322,8 @@ Supports a wide range of formats using WIC + custom decoders:
 
 ### 💾 Portable Configuration
 
-- Settings stored in: minimal_image_viewer_settings.ini
-
-- No registry usage
+- Settings stored in `MIV-settings.ini` next to the executable (falls back to `%LOCALAPPDATA%\deminimis\ImageView` when that folder is read-only)
+- Settings never go in the registry; the registry is only written if you choose to register file associations
 - Fully portable between systems
 
 ---
@@ -334,11 +338,20 @@ Supports a wide range of formats using WIC + custom decoders:
 
 ---
 
+## 🔨 Building
+
+- Open `ImageView.sln` in Visual Studio (Desktop development with C++) and build **Release | x64**
+- Icons are generated by scripts (Python + Pillow); rerun after changing their design:
+  - `python tools/make_app_icon.py` → `src/app.ico`
+  - `python tools/make_filetype_icons.py` → `src/icons/*.ico`
+
+---
+
 ## 🎯 Philosophy
 
 > **Do one thing extremely well.**
 
-Minimal Image Viewer is built to be:
+ImageView is built to be:
 
 - ⚡ Fast  
 - 🧠 Smart  

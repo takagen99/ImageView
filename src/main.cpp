@@ -61,7 +61,7 @@ int ViewerApp::Run(HINSTANCE hInstance, int nCmdShow, LPWSTR lpCmdLine) {
         // Fallback if read-only (MSIX App).
         PWSTR localAppDataPath = nullptr;
         if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &localAppDataPath))) {
-            std::wstring appDataFolder = std::wstring(localAppDataPath) + L"\\deminimis\\MinimalImageViewer";
+            std::wstring appDataFolder = std::wstring(localAppDataPath) + L"\\deminimis\\ImageView";
             CoTaskMemFree(localAppDataPath);
 
             // Ensure directory structure exists before writing settings
@@ -79,7 +79,7 @@ int ViewerApp::Run(HINSTANCE hInstance, int nCmdShow, LPWSTR lpCmdLine) {
     float sysDpiScale = GetDpiForSystem() / 96.0f;
 
     if (m_ctx.enforceSingleInstance) {
-        HWND existingWnd = FindWindowW(L"MinimalImageViewer", nullptr);
+        HWND existingWnd = FindWindowW(L"ImageView", nullptr);
         if (existingWnd) {
             SetForegroundWindow(existingWnd);
             if (IsIconic(existingWnd)) {
@@ -125,7 +125,7 @@ int ViewerApp::Run(HINSTANCE hInstance, int nCmdShow, LPWSTR lpCmdLine) {
     wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_APPICON));
     wcex.hCursor = LoadCursor(nullptr, IDC_ARROW);
     wcex.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
-    wcex.lpszClassName = L"MinimalImageViewer";
+    wcex.lpszClassName = L"ImageView";
     RegisterClassExW(&wcex);
 
     DWORD exStyle = (m_ctx.alwaysOnTop) ? WS_EX_TOPMOST : 0;
@@ -143,7 +143,7 @@ int ViewerApp::Run(HINSTANCE hInstance, int nCmdShow, LPWSTR lpCmdLine) {
     m_ctx.hWnd = CreateWindowExW(
         exStyle,
         wcex.lpszClassName,
-        L"Minimal Image Viewer v2.0.6",
+        L"ImageView v2.0.6",
         WS_OVERLAPPEDWINDOW,
         x, y, w, h,
         nullptr, nullptr, hInstance, this

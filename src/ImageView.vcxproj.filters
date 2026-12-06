@@ -72,6 +72,42 @@
     <Image Include="app.ico">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="icons\jpeg.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\png.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\gif.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\bmp.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\tiff.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\webp.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\svg.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\heic.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\avif.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\qoi.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\hdr.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icons\ico.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natvis" />

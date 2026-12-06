@@ -81,7 +81,7 @@ void ViewerApp::DeleteCurrentImage() {
                                     m_ctx.loadingFilePath = L"";
                                 }
                                 InvalidateRect(m_ctx.hWnd, nullptr, FALSE);
-                                SetWindowTextW(m_ctx.hWnd, L"Minimal Image Viewer v2.0.6");
+                                SetWindowTextW(m_ctx.hWnd, L"ImageView v2.0.6");
                             }
                             else {
                                 if (m_ctx.currentImageIndex >= static_cast<int>(m_ctx.imageFiles.size())) {
@@ -188,7 +188,7 @@ void ViewerApp::HandlePaste() {
 
                         // stop animations
                         KillTimer(m_ctx.hWnd, ANIMATION_TIMER_ID);
-                        SetWindowTextW(m_ctx.hWnd, L"Clipboard Image - Minimal Image Viewer v2.0.6");
+                        SetWindowTextW(m_ctx.hWnd, L"Clipboard Image - ImageView v2.0.6");
                         InvalidateRect(m_ctx.hWnd, nullptr, FALSE);
                     }
                 }
@@ -225,7 +225,7 @@ void ViewerApp::SetWallpaper() {
         MessageBoxW(m_ctx.hWnd, L"Could not get AppData path.", L"Set Wallpaper", MB_ICONERROR);
         return;
     }
-    std::wstring wallpaperDir = std::wstring(localAppDataPath) + L"\\MinimalImageViewer";
+    std::wstring wallpaperDir = std::wstring(localAppDataPath) + L"\\ImageView";
     CoTaskMemFree(localAppDataPath);
     SHCreateDirectoryExW(nullptr, wallpaperDir.c_str(), nullptr);
 
@@ -248,53 +248,67 @@ void ViewerApp::RegisterFileAssociations() {
     wchar_t exePath[MAX_PATH];
     GetModuleFileNameW(nullptr, exePath, MAX_PATH);
 
-    std::wstring command = std::wstring(L"\"") + exePath + L"\" \"%1\"";
-    std::wstring progId = L"MinimalImageViewer.Image";
-    std::wstring appName = L"Minimal Image Viewer";
+    const std::wstring exe = exePath;
+    const std::wstring command = L"\"" + exe + L"\" \"%1\"";
+    const std::wstring appName = L"ImageView";
+    const std::wstring capPath = L"Software\\ImageView\\Capabilities";
 
-    HKEY hKey;
+    // Writes a REG_SZ value under HKCU\subKey (creating the key if needed).
+    auto setString = [](const std::wstring& subKey, const wchar_t* name, const std::wstring& value) {
+        HKEY hKey;
+        if (RegCreateKeyExW(HKEY_CURRENT_USER, subKey.c_str(), 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE, nullptr, &hKey, nullptr) == ERROR_SUCCESS) {
+            RegSetValueExW(hKey, name, 0, REG_SZ, reinterpret_cast<const BYTE*>(value.c_str()), static_cast<DWORD>((value.length() + 1) * sizeof(wchar_t)));
+            RegCloseKey(hKey);
+        }
+    };
 
-    // Register base ProgID
-    std::wstring progIdPath = L"Software\\Classes\\" + progId;
-    if (RegCreateKeyExW(HKEY_CURRENT_USER, progIdPath.c_str(), 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE, nullptr, &hKey, nullptr) == ERROR_SUCCESS) {
-        RegSetValueExW(hKey, L"", 0, REG_SZ, reinterpret_cast<const BYTE*>(appName.c_str()), static_cast<DWORD>((appName.length() + 1) * sizeof(wchar_t)));
-        RegCloseKey(hKey);
-    }
-    std::wstring commandPath = progIdPath + L"\\shell\\open\\command";
-    if (RegCreateKeyExW(HKEY_CURRENT_USER, commandPath.c_str(), 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE, nullptr, &hKey, nullptr) == ERROR_SUCCESS) {
-        RegSetValueExW(hKey, L"", 0, REG_SZ, reinterpret_cast<const BYTE*>(command.c_str()), static_cast<DWORD>((command.length() + 1) * sizeof(wchar_t)));
-        RegCloseKey(hKey);
-    }
+    // One ProgID per format, each with its own icon embedded in the exe.
+    struct FileType {
+        const wchar_t* progId;
+        const wchar_t* typeName;
+        int iconId;
+        std::vector<const wchar_t*> exts;
+    };
+    const FileType types[] = {
+        { L"ImageView.JPEG", L"JPEG Image", IDI_FT_JPEG, { L".jpg", L".jpeg" } },
+        { L"ImageView.PNG",  L"PNG Image",  IDI_FT_PNG,  { L".png" } },
+        { L"ImageView.GIF",  L"GIF Image",  IDI_FT_GIF,  { L".gif" } },
+        { L"ImageView.BMP",  L"Bitmap Image", IDI_FT_BMP, { L".bmp" } },
+        { L"ImageView.TIFF", L"TIFF Image", IDI_FT_TIFF, { L".tif", L".tiff" } },
+        { L"ImageView.WEBP", L"WebP Image", IDI_FT_WEBP, { L".webp" } },
+        { L"ImageView.SVG",  L"SVG Image",  IDI_FT_SVG,  { L".svg" } },
+        { L"ImageView.HEIC", L"HEIC Image", IDI_FT_HEIC, { L".heic", L".heif" } },
+        { L"ImageView.AVIF", L"AVIF Image", IDI_FT_AVIF, { L".avif" } },
+        { L"ImageView.QOI",  L"QOI Image",  IDI_FT_QOI,  { L".qoi" } },
+        { L"ImageView.HDR",  L"HDR Image",  IDI_FT_HDR,  { L".hdr" } },
+        { L"ImageView.ICO",  L"Icon File",  IDI_FT_ICO,  { L".ico" } },
+    };
+
+    // Clean up the single generic ProgID used by older builds.
+    const wchar_t* legacyProgId = L"ImageView.Image";
+    RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Classes\\ImageView.Image");
 
     // Register app capabilities
-    if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\MinimalImageViewer\\Capabilities", 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE, nullptr, &hKey, nullptr) == ERROR_SUCCESS) {
-        RegSetValueExW(hKey, L"ApplicationName", 0, REG_SZ, reinterpret_cast<const BYTE*>(appName.c_str()), static_cast<DWORD>((appName.length() + 1) * sizeof(wchar_t)));
-        RegSetValueExW(hKey, L"ApplicationDescription", 0, REG_SZ, reinterpret_cast<const BYTE*>(appName.c_str()), static_cast<DWORD>((appName.length() + 1) * sizeof(wchar_t)));
-        RegCloseKey(hKey);
-    }
+    setString(capPath, L"ApplicationName", appName);
+    setString(capPath, L"ApplicationDescription", appName);
+    setString(L"Software\\RegisteredApplications", L"ImageView", capPath);
 
-    // Register FileAssociations 
-    const wchar_t* exts[] = { L".jpg", L".jpeg", L".png", L".bmp", L".gif", L".webp", L".heic", L".heif", L".avif", L".svg", L".qoi", L".hdr", L".tiff", L".tif", L".ico" };
-    if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\MinimalImageViewer\\Capabilities\\FileAssociations", 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE, nullptr, &hKey, nullptr) == ERROR_SUCCESS) {
-        for (const auto& ext : exts) {
-            RegSetValueExW(hKey, ext, 0, REG_SZ, reinterpret_cast<const BYTE*>(progId.c_str()), static_cast<DWORD>((progId.length() + 1) * sizeof(wchar_t)));
-        }
-        RegCloseKey(hKey);
-    }
+    for (const auto& type : types) {
+        const std::wstring progIdPath = std::wstring(L"Software\\Classes\\") + type.progId;
+        const std::wstring icon = exe + L",-" + std::to_wstring(type.iconId);
 
-    // Register in Windows RegisteredApplications 
-    if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\RegisteredApplications", 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE, nullptr, &hKey, nullptr) == ERROR_SUCCESS) {
-        std::wstring capPath = L"Software\\MinimalImageViewer\\Capabilities";
-        RegSetValueExW(hKey, L"MinimalImageViewer", 0, REG_SZ, reinterpret_cast<const BYTE*>(capPath.c_str()), static_cast<DWORD>((capPath.length() + 1) * sizeof(wchar_t)));
-        RegCloseKey(hKey);
-    }
+        setString(progIdPath, L"", type.typeName);
+        setString(progIdPath, L"FriendlyTypeName", type.typeName);
+        setString(progIdPath + L"\\DefaultIcon", L"", icon);
+        setString(progIdPath + L"\\shell\\open\\command", L"", command);
 
-    // Inject into OpenWithProgids for each extension for context menu
-    for (const auto& ext : exts) {
-        std::wstring extKey = L"Software\\Classes\\" + std::wstring(ext) + L"\\OpenWithProgids";
-        if (RegCreateKeyExW(HKEY_CURRENT_USER, extKey.c_str(), 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE, nullptr, &hKey, nullptr) == ERROR_SUCCESS) {
-            RegSetValueExW(hKey, progId.c_str(), 0, REG_SZ, reinterpret_cast<const BYTE*>(L""), sizeof(L""));
-            RegCloseKey(hKey);
+        for (const wchar_t* ext : type.exts) {
+            // Offer this ProgID in "Default Apps" and in the "Open with" menu
+            setString(capPath + L"\\FileAssociations", ext, type.progId);
+
+            const std::wstring openWith = L"Software\\Classes\\" + std::wstring(ext) + L"\\OpenWithProgids";
+            setString(openWith, type.progId, L"");
+            RegDeleteKeyValueW(HKEY_CURRENT_USER, openWith.c_str(), legacyProgId);
         }
     }
 

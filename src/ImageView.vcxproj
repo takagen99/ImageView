@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -39,6 +39,18 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="app.ico" />
+    <Image Include="icons\jpeg.ico" />
+    <Image Include="icons\png.ico" />
+    <Image Include="icons\gif.ico" />
+    <Image Include="icons\bmp.ico" />
+    <Image Include="icons\tiff.ico" />
+    <Image Include="icons\webp.ico" />
+    <Image Include="icons\svg.ico" />
+    <Image Include="icons\heic.ico" />
+    <Image Include="icons\avif.ico" />
+    <Image Include="icons\qoi.ico" />
+    <Image Include="icons\hdr.ico" />
+    <Image Include="icons\ico.ico" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Resource.rc" />
@@ -50,7 +62,7 @@
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{0143e017-6166-4f31-8d9a-da7c2ad9648a}</ProjectGuid>
-    <RootNamespace>MinimalImageViewer</RootNamespace>
+    <RootNamespace>ImageView</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />

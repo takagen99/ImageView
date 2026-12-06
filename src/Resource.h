@@ -1,5 +1,19 @@
 #pragma once
 #define IDI_APPICON                 101
+
+// File-type icons (referenced as "ImageView.exe,-<id>" in DefaultIcon)
+#define IDI_FT_JPEG                   301
+#define IDI_FT_PNG                    302
+#define IDI_FT_GIF                    303
+#define IDI_FT_BMP                    304
+#define IDI_FT_TIFF                   305
+#define IDI_FT_WEBP                   306
+#define IDI_FT_SVG                    307
+#define IDI_FT_HEIC                   308
+#define IDI_FT_AVIF                   309
+#define IDI_FT_QOI                    310
+#define IDI_FT_HDR                    311
+#define IDI_FT_ICO                    312
 #define IDM_OPEN                    1001
 #define IDM_NEXT_IMG                1002
 #define IDM_PREV_IMG                1003

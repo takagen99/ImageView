@@ -37,7 +37,7 @@ void ViewerApp::NavigateImage(int direction, bool allowWrap) {
 
     m_ctx.currentImageIndex = targetIndex;
     std::wstring title = PathFindFileNameW(m_ctx.imageFiles[targetIndex].c_str());
-    title += L"  [Loading...] - Minimal Image Viewer v2.0.6";
+    title += L"  [Loading...] - ImageView v2.0.6";
     SetWindowTextW(m_ctx.hWnd, title.c_str());
     LoadImageFromFile(m_ctx.imageFiles[targetIndex], direction < 0);
 }
@@ -493,11 +493,20 @@ LRESULT ViewerApp::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam
                 HandleCommand(IDM_NEXT_IMG); // Scroll Down = Next 
             }
         }
-        else {
-            // Normal zoom behavior
+        else if (GET_KEYSTATE_WPARAM(wParam) & MK_CONTROL) {
+            // Ctrl + wheel: zoom in (up) / zoom out (down)
             POINT pt = { GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
             ScreenToClient(hWnd, &pt);
             ZoomImage(GET_WHEEL_DELTA_WPARAM(wParam) > 0 ? 1.1f : 0.9f, pt);
+        }
+        else {
+            // Plain wheel: Scroll Up = Next image, Scroll Down = Previous image
+            if (GET_WHEEL_DELTA_WPARAM(wParam) > 0) {
+                HandleCommand(IDM_NEXT_IMG);
+            }
+            else {
+                HandleCommand(IDM_PREV_IMG);
+            }
         }
         break;
     }
