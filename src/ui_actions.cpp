@@ -81,7 +81,7 @@ void ViewerApp::DeleteCurrentImage() {
                                     m_ctx.loadingFilePath = L"";
                                 }
                                 InvalidateRect(m_ctx.hWnd, nullptr, FALSE);
-                                SetWindowTextW(m_ctx.hWnd, L"ImageView v2.0.6");
+                                SetWindowTextW(m_ctx.hWnd, L"ImageView v2.1.0");
                             }
                             else {
                                 if (m_ctx.currentImageIndex >= static_cast<int>(m_ctx.imageFiles.size())) {
@@ -188,7 +188,7 @@ void ViewerApp::HandlePaste() {
 
                         // stop animations
                         KillTimer(m_ctx.hWnd, ANIMATION_TIMER_ID);
-                        SetWindowTextW(m_ctx.hWnd, L"Clipboard Image - ImageView v2.0.6");
+                        SetWindowTextW(m_ctx.hWnd, L"Clipboard Image - ImageView v2.1.0");
                         InvalidateRect(m_ctx.hWnd, nullptr, FALSE);
                     }
                 }
