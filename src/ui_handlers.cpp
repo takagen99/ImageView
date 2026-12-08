@@ -500,12 +500,12 @@ LRESULT ViewerApp::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam
             ZoomImage(GET_WHEEL_DELTA_WPARAM(wParam) > 0 ? 1.1f : 0.9f, pt);
         }
         else {
-            // Plain wheel: Scroll Up = Next image, Scroll Down = Previous image
+            // Plain wheel: Scroll Up = Previous image, Scroll Down = Next image
             if (GET_WHEEL_DELTA_WPARAM(wParam) > 0) {
-                HandleCommand(IDM_NEXT_IMG);
+                HandleCommand(IDM_PREV_IMG);
             }
             else {
-                HandleCommand(IDM_PREV_IMG);
+                HandleCommand(IDM_NEXT_IMG);
             }
         }
         break;

@@ -98,7 +98,7 @@ Supports a wide range of formats using WIC + custom decoders:
 
 ### 🔍 Viewing & Navigation
 
-- **Mouse wheel browses images**: scroll up → next image, scroll down → previous image
+- **Mouse wheel browses images**: scroll down → next image, scroll up → previous image
 - Smooth zoom (`Ctrl + Mouse Wheel`, `Ctrl +/-`)
 - Cursor-centered zooming
 - Click + drag to pan
