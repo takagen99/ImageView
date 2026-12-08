@@ -3,7 +3,7 @@
 #include <format>
 
 void ViewerApp::UpdateWindowTitle() {
-    const std::wstring appNameAndVersion = L"ImageView v2.1.0";
+    const std::wstring appNameAndVersion = L"ImageView v2.1.1";
 
     if (m_ctx.loadingFilePath.empty()) {
         SetWindowTextW(m_ctx.hWnd, appNameAndVersion.c_str());
